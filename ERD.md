@@ -1,177 +1,162 @@
 ```mermaid
 erDiagram
-   USER {
-       bigint id PK
-       varchar name
-       varchar email UK
-       varchar role
-       varchar provider
-       varchar provider_id UK
-       datetime created_at
-       datetime updated_at
-   }
-
-   MEETING {
-       bigint id PK
-       varchar name
-       varchar icon
-       varchar status
-       bigint creator_id FK
-       datetime created_at
-       datetime updated_at
-   }
-
-   MEMBER {
-       bigint id PK
-       bigint meeting_id FK
-       bigint user_id FK
-       varchar role
-       datetime joined_at
-       datetime created_at
-       datetime updated_at
-   }
-
-   ACTIVITY {
-       bigint id PK
-       bigint meeting_id FK
-       varchar type
-       bigint creator_id FK
-       datetime created_at
-       datetime updated_at
-   }
-
-   EXPENSE {
-       bigint id PK
-       bigint activity_id FK
-       bigint creator_id FK
-       decimal amount
-       varchar category
-       text description
-       date expense_date
-       datetime created_at
-       datetime updated_at
-   }
-
-   COMMENT {
-       bigint id PK
-       bigint expense_id FK
-       bigint writer_id FK
-       text content
-       datetime created_at
-       datetime updated_at
-   }
-
-   REACTION {
-       bigint id PK
-       bigint expense_id FK
-       bigint reactor_id FK
-       varchar emoji
-       datetime created_at
-   }
-
-   VOTE {
-       bigint id PK
-       bigint meeting_id FK
-       bigint creator_id FK
-       text content
-       decimal amount
-       varchar category
-       varchar status
-       datetime created_at
-       datetime updated_at
-   }
-
-   VOTE_PARTICIPATION {
-       bigint id PK
-       bigint vote_id FK
-       bigint voter_id FK
-       boolean agree
-       datetime voted_at
-       datetime updated_at
-   }
-
-   TICKET {
-       bigint id PK
-       bigint user_id FK
-       int balance
-       datetime created_at
-       datetime updated_at
-   }
-
-   TICKET_HISTORY {
-       bigint id PK
-       bigint ticket_id FK
-       bigint meeting_id FK "null"
-       varchar type
-       int amount
-       text description
-       datetime created_at
-   }
-
-   EVENT {
-       bigint id PK
-       varchar name
-       decimal price
-       int required_ticket_count
-       int total_item_count
-       int available_item_count
-       datetime start_at
-       datetime end_at
-       varchar status
-       datetime created_at
-       datetime updated_at
-   }
-
-   EVENT_PARTICIPATION {
-       bigint id PK
-       bigint event_id FK
-       bigint user_id FK
-       varchar status
-       datetime created_at
-       datetime updated_at
-   }
-
-   PAYMENT {
-       bigint id PK
-       bigint event_participation_id FK
-       varchar method
-       varchar status
-       decimal amount
-       datetime created_at
-       datetime updated_at
-   }
-
-   NOTIFICATION {
-       bigint id PK
-       bigint receiver_id FK
-       varchar type
-       text message
-       boolean is_read
-       varchar fcm_token "null"
-       json data "null"
-       datetime created_at
-   }
-
-   USER ||--o{ MEETING : creates
-   USER ||--o{ MEMBER : joins
-   MEETING ||--o{ MEMBER : has
-   MEETING ||--o{ ACTIVITY : has
-   USER ||--o{ ACTIVITY : creates
-   ACTIVITY ||--|| EXPENSE : has
-   USER ||--o{ EXPENSE : creates
-   EXPENSE ||--o{ COMMENT : has
-   USER ||--o{ COMMENT : writes
-   EXPENSE ||--o{ REACTION : has
-   USER ||--o{ REACTION : reacts
-   MEETING ||--o{ VOTE : has
-   USER ||--o{ VOTE : creates
-   VOTE ||--o{ VOTE_PARTICIPATION : has
-   USER ||--o{ VOTE_PARTICIPATION : participates
-   USER ||--|| TICKET : owns
-   TICKET ||--o{ TICKET_HISTORY : records
-   MEETING ||--o{ TICKET_HISTORY : rewards
-   EVENT ||--o{ EVENT_PARTICIPATION : has
-   USER ||--o{ EVENT_PARTICIPATION : applies
-   EVENT_PARTICIPATION ||--|| PAYMENT : processes
-   USER ||--o{ NOTIFICATION : receives
+    USER {
+        BINARY id PK "NOT NULL"
+        VARCHAR name "NOT NULL"
+        VARCHAR email "NOT NULL, UK"
+        VARCHAR role "NOT NULL, DEFAULT 'NORMAL'"
+        VARCHAR provider "NOT NULL"
+        VARCHAR provider_id "NOT NULL, UK"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    MEETING {
+        BINARY id PK "NOT NULL"
+        VARCHAR name "NOT NULL"
+        VARCHAR icon "NOT NULL"
+        VARCHAR status "NOT NULL, DEFAULT 'ACTIVE'"
+        BINARY creator_id FK "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    MEMBER {
+        BINARY id PK "NOT NULL"
+        BINARY meeting_id FK "NOT NULL"
+        BINARY user_id FK "NOT NULL"
+        VARCHAR role "NOT NULL, DEFAULT 'MEMBER'"
+        DATETIME joined_at "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    ACTIVITY {
+        BINARY id PK "NOT NULL"
+        BINARY meeting_id FK "NOT NULL"
+        VARCHAR type "NOT NULL"
+        BINARY creator_id FK "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    EXPENSE {
+        BINARY id PK "NOT NULL"
+        BINARY activity_id FK "NOT NULL"
+        BINARY creator_id FK "NOT NULL"
+        DECIMAL amount "NOT NULL"
+        VARCHAR category "NOT NULL"
+        TEXT description
+        DATE expense_date "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    COMMENT {
+        BINARY id PK "NOT NULL"
+        BINARY expense_id FK "NOT NULL"
+        BINARY writer_id FK "NOT NULL"
+        TEXT content "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    REACTION {
+        BINARY id PK "NOT NULL"
+        BINARY expense_id FK "NOT NULL"
+        BINARY reactor_id FK "NOT NULL"
+        VARCHAR emoji "NOT NULL"
+        DATETIME created_at "NOT NULL"
+    }
+    VOTE {
+        BINARY id PK "NOT NULL"
+        BINARY meeting_id FK "NOT NULL"
+        BINARY creator_id FK "NOT NULL"
+        TEXT content "NOT NULL"
+        DECIMAL amount "NOT NULL"
+        VARCHAR category "NOT NULL"
+        VARCHAR status "NOT NULL, DEFAULT 'PROGRESS'"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    VOTE_PARTICIPATION {
+        BINARY id PK "NOT NULL"
+        BINARY vote_id FK "NOT NULL"
+        BINARY voter_id FK "NOT NULL"
+        BOOLEAN agree "NOT NULL"
+        DATETIME voted_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    TICKET {
+        BINARY id PK "NOT NULL"
+        BINARY user_id FK "NOT NULL"
+        INT balance "NOT NULL, DEFAULT 0"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    TICKET_HISTORY {
+        BINARY id PK "NOT NULL"
+        BINARY ticket_id FK "NOT NULL"
+        BINARY meeting_id FK "NOT NULL"
+        VARCHAR type "NOT NULL"
+        INT amount "NOT NULL"
+        TEXT description
+        DATETIME created_at "NOT NULL"
+    }
+    EVENT {
+        BINARY id PK "NOT NULL"
+        VARCHAR name "NOT NULL"
+        DECIMAL price "NOT NULL"
+        INT required_ticket_count "NOT NULL"
+        INT total_item_count "NOT NULL"
+        INT available_item_count "NOT NULL"
+        DATETIME start_at "NOT NULL"
+        DATETIME end_at "NOT NULL"
+        VARCHAR status "NOT NULL, DEFAULT 'ON_SALE'"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    EVENT_PARTICIPATION {
+        BINARY id PK "NOT NULL"
+        BINARY event_id FK "NOT NULL"
+        BINARY user_id FK "NOT NULL"
+        VARCHAR status "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    PAYMENT {
+        BINARY id PK "NOT NULL"
+        BINARY event_participation_id FK "NOT NULL"
+        VARCHAR method "NOT NULL"
+        VARCHAR status "NOT NULL"
+        DECIMAL amount "NOT NULL"
+        DATETIME created_at "NOT NULL"
+        DATETIME updated_at "NOT NULL"
+    }
+    NOTIFICATION {
+        BINARY id PK "NOT NULL"
+        BINARY receiver_id FK "NOT NULL"
+        VARCHAR type "NOT NULL"
+        TEXT message "NOT NULL"
+        BOOLEAN is_read "NOT NULL"
+        VARCHAR fcm_token
+        JSON data
+        DATETIME created_at "NOT NULL"
+    }
+    USER ||--o{ MEETING : creates
+    USER ||--o{ MEMBER : joins
+    MEETING ||--o{ MEMBER : has
+    MEETING ||--o{ ACTIVITY : has
+    USER ||--o{ ACTIVITY : creates
+    ACTIVITY ||--|| EXPENSE : has
+    USER ||--o{ EXPENSE : creates
+    EXPENSE ||--o{ COMMENT : has
+    USER ||--o{ COMMENT : writes
+    EXPENSE ||--o{ REACTION : has
+    USER ||--o{ REACTION : reacts
+    MEETING ||--o{ VOTE : has
+    USER ||--o{ VOTE : creates
+    VOTE ||--o{ VOTE_PARTICIPATION : has
+    USER ||--o{ VOTE_PARTICIPATION : participates
+    USER ||--|| TICKET : owns
+    TICKET ||--o{ TICKET_HISTORY : records
+    MEETING ||--o{ TICKET_HISTORY : rewards
+    EVENT ||--o{ EVENT_PARTICIPATION : has
+    USER ||--o{ EVENT_PARTICIPATION : applies
+    EVENT_PARTICIPATION ||--|| PAYMENT : processes
+    USER ||--o{ NOTIFICATION : receives
 ```
